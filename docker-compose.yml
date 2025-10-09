@@ -1,0 +1,54 @@
+version: '3.8'
+
+#
+# Development Docker Compose file for the Flavor Entertainers project.
+#
+# This configuration spins up a PostgreSQL database container with a
+# configurable password and exposes port 5432.  It also starts a
+# Node.js container that mounts the project directory and runs the
+# Next.js development server.  The Supabase configuration is
+# propagated into the container via environment variables to allow
+# connections to the remote Supabase instance created by the user.
+#
+# To use: from the project root, run `docker compose up`.
+# You may also specify a different command for the app service if you
+# want to run a production build (e.g. `npm run build && npm start`).
+
+services:
+  db:
+    image: postgres:14
+    container_name: flavor_entertainers_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./supabase/db:/var/lib/postgresql/data
+
+  app:
+    image: node:18
+    container_name: flavor_entertainers_app
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    # Install dependencies and run the dev server.  You can replace
+    # this with a production command such as `npm run build && npm start`.
+    command: sh -c "npm install && npm run dev -- --port 3000"
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      TWILIO_WHATSAPP_NUMBER: ${TWILIO_WHATSAPP_NUMBER}
+      ADMIN_WHATSAPP: ${ADMIN_WHATSAPP}
+      PAYID_EMAIL: ${PAYID_EMAIL}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+
+    depends_on:
+      - db
