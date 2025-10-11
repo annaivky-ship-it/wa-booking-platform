@@ -1,0 +1,23 @@
+Connecting to remote database...
+Do you want to push these migrations to the remote database?
+ • 20251011000001_revoke_broad_grants.sql
+ • 20251011000002_add_rls_policies.sql
+ • 20251011000003_fix_indexes.sql
+ • 20251011000004_add_constraints.sql
+ • 20251011000005_add_updated_at_columns.sql
+
+ [Y/n] y
+Applying migration 20251011000001_revoke_broad_grants.sql...
+Applying migration 20251011000002_add_rls_policies.sql...
+Applying migration 20251011000003_fix_indexes.sql...
+Applying migration 20251011000004_add_constraints.sql...
+Applying migration 20251011000005_add_updated_at_columns.sql...
+NOTICE (00000): trigger "clients_set_updated_at" for relation "public.clients" does not exist, skipping
+NOTICE (00000): trigger "services_set_updated_at" for relation "public.services" does not exist, skipping
+NOTICE (00000): trigger "performer_services_set_updated_at" for relation "public.performer_services" does not exist, skipping
+NOTICE (00000): trigger "availability_set_updated_at" for relation "public.availability" does not exist, skipping
+NOTICE (00000): trigger "payments_set_updated_at" for relation "public.payments" does not exist, skipping
+NOTICE (00000): trigger "vetting_set_updated_at" for relation "public.vetting_applications" does not exist, skipping
+NOTICE (00000): trigger "blacklist_set_updated_at" for relation "public.blacklist" does not exist, skipping
+NOTICE (00000): trigger "user_roles_set_updated_at" for relation "public.user_roles" does not exist, skipping
+Finished supabase db push.
